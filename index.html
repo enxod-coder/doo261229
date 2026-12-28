@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>전주 가족여행 가이드 | 12.29-12.31</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#1F4D3A;
+    --forest-dark:#153529;
+    --meadow:#4C9A6B;
+    --meadow-light:#DCEEE1;
+    --sky:#3F93C9;
+    --sky-light:#E1F0F8;
+    --sun:#F2A93B;
+    --sun-light:#FBE9CC;
+    --berry:#D9614F;
+    --berry-light:#FBE3DF;
+    --cream:#FBF8F1;
+    --paper:#FFFFFF;
+    --ink:#22302A;
+    --ink-soft:#5B6B62;
+    --line:#E4E0D4;
+    --night:#12201B;
+    --night-card:#1B2C24;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Noto Sans KR',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{margin:0;}
+  .display{font-family:'Gaegu',sans-serif;}
+  p{margin:0;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+  section{padding:64px 0;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--meadow-light);color:var(--forest);
+    font-weight:800;font-size:13px;letter-spacing:.03em;
+    padding:6px 14px;border-radius:999px;margin-bottom:14px;
+  }
+  .section-title{font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-0.01em;}
+  .section-sub{margin-top:10px;color:var(--ink-soft);font-size:15px;line-height:1.6;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:var(--forest);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav-wrap{
+    max-width:1180px;margin:0 auto;padding:0 20px;
+    display:flex;align-items:center;justify-content:space-between;
+    height:60px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:8px;
+    color:#fff;font-weight:900;font-size:18px;white-space:nowrap;
+  }
+  nav.desktop-nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;}
+  nav.desktop-nav::-webkit-scrollbar{display:none;}
+  nav.desktop-nav button{
+    font-family:inherit;background:none;border:none;cursor:pointer;
+    color:rgba(255,255,255,.82);text-decoration:none;font-size:14px;font-weight:700;
+    padding:10px 12px;border-radius:10px;white-space:nowrap;transition:.15s;
+  }
+  nav.desktop-nav button:hover{background:rgba(255,255,255,.1);color:#fff;}
+  nav.desktop-nav button.highlight{background:var(--sun);color:var(--forest-dark);}
+  nav.desktop-nav button.highlight:hover{background:#ffbf5c;}
+  .burger{display:none;background:none;border:none;color:#fff;font-size:24px;cursor:pointer;padding:4px 8px;}
+  .mobile-nav{
+    display:none;flex-direction:column;background:var(--forest-dark);
+    max-height:0;overflow:hidden;transition:max-height .25s ease;
+  }
+  .mobile-nav.open{max-height:600px;}
+  .mobile-nav button{
+    font-family:inherit;background:none;border:none;cursor:pointer;text-align:left;
+    color:rgba(255,255,255,.85);text-decoration:none;font-weight:700;font-size:15px;
+    padding:14px 22px;border-top:1px solid rgba(255,255,255,.07);width:100%;
+  }
+  .mobile-nav button.highlight{color:var(--sun);}
+
+  @media (max-width:860px){
+    nav.desktop-nav{display:none;}
+    .burger{display:block;}
+    .mobile-nav{display:flex;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:linear-gradient(160deg,var(--forest) 0%,#2A6B4D 55%,var(--sky) 130%);
+    color:#fff;padding:64px 0 96px;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:-1px;height:56px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'><path d='M0,30 C150,60 300,0 450,30 C600,60 750,0 900,30 C1050,60 1150,15 1200,30 L1200,60 L0,60 Z' fill='%23FBF8F1'/></svg>");
+    background-size:100% 100%;background-repeat:no-repeat;
+  }
+  .hero-tag{
+    display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+    padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:'Gaegu',sans-serif;font-weight:700;
+    font-size:clamp(34px,6.4vw,58px);line-height:1.18;margin-bottom:14px;
+    text-shadow:0 2px 14px rgba(0,0,0,.15);
+  }
+  .hero h1 em{font-style:normal;color:var(--sun);}
+  .hero-desc{font-size:16px;color:rgba(255,255,255,.88);max-width:560px;line-height:1.6;margin-bottom:28px;}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;}
+  .chip{
+    display:flex;align-items:center;gap:6px;
+    background:rgba(255,255,255,.12);backdrop-filter:blur(4px);
+    border:1px solid rgba(255,255,255,.22);
+    padding:9px 14px;border-radius:12px;font-size:13.5px;font-weight:700;
+  }
+  .chip b{font-weight:900;}
+  .chip.on{background:var(--sun);color:var(--forest-dark);border-color:var(--sun);}
+
+  /* ---------- GENERIC CARD GRID ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media (max-width:960px){.grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:620px){.grid{grid-template-columns:1fr;}}
+  @media (max-width:620px){
+    .grid.compact-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
+    .compact-grid .card{padding:12px;gap:8px;border-radius:14px;}
+    .compact-grid .card-icon{width:34px;height:34px;border-radius:10px;font-size:17px;}
+    .compact-grid .card h3{font-size:13.5px;line-height:1.3;}
+    .compact-grid .card p.desc{font-size:11px;line-height:1.5;}
+    .compact-grid .menu-box{padding:7px 9px;gap:3px;}
+    .compact-grid .menu-row{font-size:10.5px;gap:5px;flex-direction:column;}
+    .compact-grid .menu-row .k{flex:none;}
+    .compact-grid .tag-row{gap:4px;}
+    .compact-grid .tag{font-size:9.5px;padding:3px 7px;}
+    .compact-grid .btn-blog{padding:8px;font-size:11px;border-radius:9px;}
+  }
+  @media (max-width:380px){
+    .grid.compact-grid{gap:8px;}
+    .compact-grid .card{padding:10px;}
+  }
+  @media (max-width:620px){
+    .compact-grid .act-card{padding:12px;gap:9px;border-radius:14px;}
+    .compact-grid .act-top{gap:8px;}
+    .compact-grid .act-top .card-icon{width:32px;height:32px;font-size:16px;border-radius:9px;}
+    .compact-grid .act-card h3{font-size:12.5px;line-height:1.3;}
+    .compact-grid .act-badge{font-size:9px;padding:3px 7px;margin-top:3px;}
+    .compact-grid .act-rows{font-size:10.5px;}
+    .compact-grid .act-row{padding:6px 8px;gap:6px;flex-direction:column;}
+    .compact-grid .act-row .k{flex:none;font-size:10px;}
+    .compact-grid .act-row.price-row .v{font-size:12px;}
+    .compact-grid .note-box{padding:9px 10px;}
+    .compact-grid .note-box b{font-size:10.5px;margin-bottom:5px;}
+    .compact-grid .note-box li{font-size:10.5px;padding-left:13px;}
+    .compact-grid .btn-blog{padding:8px;font-size:11px;}
+  }
+
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;display:flex;flex-direction:column;gap:12px;
+    box-shadow:0 1px 2px rgba(20,30,25,.04);
+  }
+  .card-icon{
+    width:48px;height:48px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;font-size:24px;
+    background:var(--meadow-light);
+  }
+  .card h3{font-size:17px;font-weight:800;}
+  .card p.desc{font-size:13.5px;color:var(--ink-soft);line-height:1.6;flex:1;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:6px;}
+  .tag{
+    font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;
+    background:var(--sky-light);color:var(--sky);
+  }
+  .tag.gold{background:var(--sun-light);color:#8a5a12;}
+
+  /* ---- 관광명소: 히어로 카드 ---- */
+  .attr-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    box-shadow:0 1px 2px rgba(20,30,25,.04);
+  }
+  .attr-hero{
+    position:relative;height:150px;display:flex;align-items:center;justify-content:center;font-size:56px;
+  }
+  .attr-hero.hero-nature{background:linear-gradient(155deg,#8FC7A3,#4E9C6D);}
+  .attr-hero.hero-leisure{background:linear-gradient(155deg,#9FCBE8,#4E93C2);}
+  .attr-hero.hero-season{background:linear-gradient(155deg,#E7B98A,#C77F52);}
+  .attr-hero.hero-culture{background:linear-gradient(155deg,#9FDDBB,#4FA678);}
+  .attr-hero.hero-history{background:linear-gradient(155deg,#C6ADE0,#8B67B3);}
+  .attr-hero.hero-summer{background:linear-gradient(155deg,#F3C77E,#E8965A);}
+  .attr-badge{
+    position:absolute;top:12px;right:12px;background:rgba(255,255,255,.92);color:var(--ink);
+    font-size:11.5px;font-weight:800;padding:5px 12px;border-radius:999px;
+  }
+  .attr-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;}
+  .attr-body h3{font-size:16.5px;font-weight:800;}
+  .attr-body p.desc{font-size:13px;color:var(--ink-soft);line-height:1.6;}
+  .attr-meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:var(--ink-soft);font-weight:700;}
+  .attr-meta span{display:inline-flex;align-items:center;gap:4px;}
+  @media (max-width:620px){
+    .attr-hero{height:96px;font-size:38px;}
+    .attr-body{padding:12px 13px 14px;gap:7px;}
+    .attr-badge{top:8px;right:8px;font-size:10px;padding:4px 9px;}
+    .attr-meta{font-size:10.5px;gap:5px 10px;}
+  }
+  .menu-box{background:var(--cream);border-radius:11px;padding:10px 13px;display:flex;flex-direction:column;gap:5px;}
+  .menu-row{display:flex;gap:8px;font-size:12.5px;}
+  .menu-row .k{flex:0 0 56px;color:var(--ink-soft);font-weight:700;}
+  .menu-row .v{font-weight:700;color:var(--ink);}
+  .menu-row .v.price{color:var(--berry);}
+  .btn-blog{
+    margin-top:4px;display:flex;align-items:center;justify-content:center;gap:6px;
+    background:var(--meadow);color:#fff;border:none;border-radius:11px;
+    padding:11px;font-size:13.5px;font-weight:800;cursor:pointer;text-decoration:none;
+    transition:.15s;
+  }
+  .btn-blog:hover{background:var(--forest);}
+
+  /* ---------- ACTIVITY CARDS ---------- */
+  .act-card{
+    border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+    display:flex;flex-direction:column;gap:14px;
+    box-shadow:0 1px 2px rgba(20,30,25,.04);
+  }
+  .act-card.theme-blue{background:linear-gradient(165deg,#EAF4FB,#D7ECF8);border-color:#C7E1F2;}
+  .act-card.theme-orange{background:linear-gradient(165deg,#FDF3E2,#FBE7C9);border-color:#F2D9A6;}
+  .act-card.theme-green{background:linear-gradient(165deg,#EAF6EE,#D7EEDD);border-color:#C3E4CE;}
+  .act-card.theme-purple{background:linear-gradient(165deg,#F1EDFB,#E3DAF6);border-color:#D6C9EE;}
+  .act-card.theme-red{background:linear-gradient(165deg,#FBEDEA,#F7DAD2);border-color:#F0C4B7;}
+  .act-card.theme-teal{background:linear-gradient(165deg,#E7F6F4,#D2EEE9);border-color:#B9E0D9;}
+  .act-top{display:flex;align-items:center;gap:12px;}
+  .act-top .card-icon{background:rgba(255,255,255,.75);box-shadow:0 1px 3px rgba(20,30,25,.08);}
+  .act-badge{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--forest);color:#fff;}
+  .act-rows{
+    display:flex;flex-direction:column;gap:0;font-size:13.5px;
+    background:rgba(255,255,255,.6);border-radius:12px;overflow:hidden;
+  }
+  .act-row{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-bottom:1px solid rgba(34,48,42,.06);}
+  .act-row:last-child{border-bottom:none;}
+  .act-row .k{flex:0 0 52px;color:var(--ink-soft);font-weight:700;padding-top:1px;}
+  .act-row .v{flex:1;font-weight:600;line-height:1.5;}
+  .act-row.price-row{background:rgba(255,255,255,.85);}
+  .act-row.price-row .v{font-weight:900;font-size:15.5px;color:var(--berry);}
+  .act-row .v.strong{color:var(--berry);font-weight:800;}
+  .note-box{
+    background:#FFF4DE;border:1.5px solid #F0C878;border-radius:12px;padding:13px 14px;
+  }
+  .note-box b{display:flex;align-items:center;gap:6px;margin-bottom:8px;font-size:12.5px;color:#8a5310;font-weight:900;}
+  .note-box ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;}
+  .note-box li{
+    font-size:12.5px;line-height:1.6;color:#6b4408;padding-left:16px;position:relative;
+  }
+  .note-box li::before{content:"▸";position:absolute;left:0;color:#C6821E;font-weight:900;}
+  .note-box.tip{background:#E4F5EA;border-color:#A9DEBB;}
+  .note-box.tip b{color:#1f6b3f;}
+  .note-box.tip li{color:#25623f;}
+  .note-box.tip li::before{content:"✓";color:#2E9A5C;}
+
+  /* ---------- FOOD SECTION ---------- */
+  .meal-banner{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    background:linear-gradient(90deg,var(--berry-light),var(--sun-light));
+    border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:28px;
+  }
+  .meal-banner .badge{background:var(--berry);color:#fff;font-weight:900;font-size:12.5px;padding:6px 12px;border-radius:999px;}
+  .meal-banner p{font-size:14px;font-weight:700;color:#5b3423;}
+
+  /* ---------- SCHEDULE ---------- */
+  .sched-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;}
+  .sched-meta .chip{background:var(--meadow-light);color:var(--forest);border:none;}
+  .day-tabs{display:flex;gap:10px;margin:26px 0;flex-wrap:wrap;}
+  .day-tab{
+    border:1px solid var(--line);background:var(--paper);color:var(--ink);
+    padding:12px 20px;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer;
+    display:flex;align-items:center;gap:8px;transition:.15s;
+  }
+  .day-tab.active{background:var(--forest);color:#fff;border-color:var(--forest);}
+  .route-banner{
+    background:var(--meadow-light);color:var(--forest);border-radius:12px;padding:12px 16px;
+    font-size:13.5px;font-weight:700;margin-bottom:24px;
+  }
+  .rest-box{
+    margin:26px 0 8px;background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:22px;
+  }
+  .rest-box h3{font-size:16px;font-weight:800;margin-bottom:6px;}
+  .rest-box > p{font-size:13px;color:var(--ink-soft);margin-bottom:16px;}
+  .rest-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  @media (max-width:860px){.rest-grid{grid-template-columns:repeat(2,1fr);}}
+  .rest-card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:14px;display:flex;flex-direction:column;gap:6px;}
+  .rest-card .rest-name{font-weight:800;font-size:13.5px;display:flex;align-items:center;gap:6px;}
+  .rest-card .rest-menu{font-size:11.5px;color:var(--berry);font-weight:700;}
+  .rest-card .rest-desc{font-size:11.5px;color:var(--ink-soft);line-height:1.55;flex:1;}
+  .timeline{position:relative;padding-left:28px;}
+  .timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line);}
+  .t-item{position:relative;padding-bottom:26px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-dot{
+    position:absolute;left:-28px;top:4px;width:16px;height:16px;border-radius:50%;
+    background:var(--paper);border:4px solid var(--meadow);
+  }
+  .t-item.hl .t-dot{border-color:var(--berry);}
+  .t-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;}
+  .t-time{
+    display:inline-block;background:var(--sky-light);color:var(--sky);font-weight:900;font-size:12.5px;
+    padding:4px 10px;border-radius:8px;margin-bottom:8px;
+  }
+  .t-item.hl .t-time{background:var(--berry);color:#fff;}
+  .t-title{font-weight:800;font-size:15.5px;margin-bottom:6px;}
+  .t-desc{font-size:13px;color:var(--ink-soft);line-height:1.65;}
+  .t-route{
+    margin-top:8px;background:var(--cream);border:1px dashed var(--line);border-radius:9px;
+    padding:8px 11px;font-size:12px;color:var(--ink-soft);font-weight:600;
+  }
+  .day-panel{display:none;}
+  .day-panel.active{display:block;}
+
+  /* ---------- CHECKLIST ---------- */
+  .cl-progress-wrap{
+    display:flex;align-items:center;gap:16px;background:var(--paper);border:1px solid var(--line);
+    border-radius:16px;padding:18px 22px;margin-bottom:26px;flex-wrap:wrap;
+  }
+  .cl-progress-bar{flex:1;min-width:180px;height:10px;background:var(--line);border-radius:999px;overflow:hidden;}
+  .cl-progress-fill{height:100%;background:linear-gradient(90deg,var(--meadow),var(--sky));width:0%;transition:width .3s;}
+  .cl-progress-num{font-weight:900;font-size:18px;color:var(--forest);white-space:nowrap;}
+  .cl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  @media (max-width:760px){.cl-grid{grid-template-columns:1fr;}}
+  .cl-group{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;}
+  .cl-group h3{font-size:15.5px;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  .cl-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--cream);font-size:13.5px;cursor:pointer;}
+  .cl-item:last-child{border-bottom:none;}
+  .cl-item input{width:17px;height:17px;accent-color:var(--meadow);cursor:pointer;flex:0 0 auto;}
+  .cl-item span{transition:.15s;}
+  .cl-item input:checked + span{color:var(--ink-soft);text-decoration:line-through;}
+
+  /* ---------- TIPS ---------- */
+  .tip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  @media (max-width:700px){.tip-grid{grid-template-columns:1fr;}}
+  .tip-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;gap:12px;}
+  .tip-card .n{font-size:20px;}
+  .tip-card p{font-size:13.5px;line-height:1.65;color:var(--ink-soft);}
+  .tip-card b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:3px;}
+
+  /* ---------- BUDGET ---------- */
+  .budget-section{background:var(--night);color:#fff;border-radius:28px;padding:44px clamp(20px,4vw,44px);}
+  .budget-section .eyebrow{background:rgba(242,169,59,.18);color:var(--sun);}
+  .budget-section .section-sub{color:rgba(255,255,255,.6);}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0;}
+  @media (max-width:700px){.stat-grid{grid-template-columns:1fr;}}
+  .stat-card{border-radius:16px;padding:22px;color:#fff;}
+  .stat-card.total{background:linear-gradient(135deg,#E4614C,#C9432F);}
+  .stat-card.family{background:linear-gradient(135deg,#3FA46A,#25794C);}
+  .stat-card.adult{background:linear-gradient(135deg,#3FA0D9,#2170A8);}
+  .stat-label{font-size:12.5px;font-weight:800;opacity:.85;}
+  .stat-value{font-size:clamp(24px,3.4vw,30px);font-weight:900;margin:8px 0 4px;}
+  .stat-sub{font-size:11.5px;opacity:.75;}
+  .budget-bar-wrap{margin-bottom:8px;}
+  .budget-bar-top{display:flex;justify-content:space-between;font-size:12.5px;color:rgba(255,255,255,.7);margin-bottom:8px;}
+  .budget-bar{height:10px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;}
+  .budget-bar-fill{height:100%;background:linear-gradient(90deg,var(--meadow),var(--sun),var(--berry));width:0%;transition:width .4s;}
+  .exp-list{margin:26px 0 20px;display:flex;flex-direction:column;gap:10px;}
+  .exp-row{
+    display:flex;align-items:center;gap:14px;background:var(--night-card);border:1px solid rgba(255,255,255,.06);
+    border-radius:14px;padding:14px 16px;
+  }
+  .exp-icon{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto;}
+  .exp-mid{flex:1;min-width:0;}
+  .exp-name{font-weight:800;font-size:14px;}
+  .exp-date{font-size:11.5px;color:rgba(255,255,255,.5);margin-top:2px;}
+  .exp-right{text-align:right;flex:0 0 auto;}
+  .exp-amt{font-weight:900;font-size:15px;}
+  .exp-split{font-size:11px;color:rgba(255,255,255,.5);margin-top:2px;}
+  .exp-del{background:none;border:none;color:rgba(255,255,255,.4);font-size:18px;cursor:pointer;padding:0 4px;flex:0 0 auto;}
+  .exp-del:hover{color:var(--berry);}
+  .exp-empty{text-align:center;color:rgba(255,255,255,.4);font-size:13px;padding:20px;}
+  .add-form{
+    background:var(--night-card);border:1px dashed rgba(255,255,255,.18);border-radius:16px;
+    padding:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;
+  }
+  .add-form label{display:block;font-size:11.5px;color:rgba(255,255,255,.55);margin-bottom:6px;font-weight:700;}
+  .add-form .field{flex:1;min-width:120px;}
+  .add-form select,.add-form input{
+    width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    color:#fff;border-radius:10px;padding:11px 12px;font-size:13.5px;font-family:inherit;
+  }
+  .add-form select option{color:#111;}
+  .add-form button{
+    background:var(--sun);color:#3a2400;border:none;border-radius:10px;padding:12px 20px;
+    font-weight:900;font-size:13.5px;cursor:pointer;white-space:nowrap;
+  }
+  .add-form button:hover{background:#ffbf5c;}
+
+  /* ---------- FOOTER ---------- */
+  footer{text-align:center;padding:44px 20px 60px;color:var(--ink-soft);font-size:13px;}
+  footer .fbrand{font-weight:900;color:var(--forest);font-size:15px;margin-bottom:6px;}
+
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand">🏯 전주가이드</div>
+    <nav class="desktop-nav">
+      <button type="button" data-target="home">소개</button>
+      <button type="button" data-target="attractions">관광명소</button>
+      <button type="button" data-target="activities">액티비티</button>
+      <button type="button" data-target="food">맛집</button>
+      <button type="button" data-target="schedule">일정·시간표</button>
+      <button type="button" data-target="checklist">체크리스트</button>
+      <button type="button" data-target="tips">여행팁</button>
+      <button type="button" data-target="budget" class="highlight">💰 지출관리</button>
+    </nav>
+    <button class="burger" id="burgerBtn" aria-label="메뉴 열기">☰</button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <button type="button" data-target="home">소개</button>
+    <button type="button" data-target="attractions">관광명소</button>
+    <button type="button" data-target="activities">액티비티</button>
+    <button type="button" data-target="food">맛집</button>
+    <button type="button" data-target="schedule">일정·시간표</button>
+    <button type="button" data-target="checklist">체크리스트</button>
+    <button type="button" data-target="tips">여행팁</button>
+    <button type="button" data-target="budget" class="highlight">💰 지출관리</button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="container">
+    <span class="hero-tag">2026.12.29(화) — 12.31(목) · 2박 3일</span>
+    <h1>초1 여아와 함께 떠나는<br><em>전주 한옥마을 체험 여행</em></h1>
+    <p class="hero-desc">전주한옥마을 바로 옆 라한호텔에서 보내는 2박 3일. 도자기·한지·유물발굴 체험까지 아이가 직접 만들고 만져보는 알찬 겨울 가족 여행 가이드입니다.</p>
+    <div class="chips">
+      <div class="chip">📍 전북 전주시 완산구 기린대로 85 (라한호텔 전주)</div>
+      <div class="chip">🏨 패밀리 트윈 시티뷰</div>
+      <div class="chip">👨‍👩‍👧 성인 2명 · 초1 여아 1명</div>
+      <div class="chip">📅 12.29(화)–12.31(목) · 2박</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 관광명소 ================= -->
+<section id="attractions">
+  <div class="container">
+    <span class="eyebrow">🗺️ SIGHTSEEING</span>
+    <h2 class="section-title">전주 관광명소</h2>
+    <p class="section-sub">라한호텔 바로 앞 전주한옥마을과 도보·차량 10분 내 명소 위주로 정리했습니다 · 카드를 누르면 네이버 블로그 후기를 검색합니다.</p>
+    <div class="grid compact-grid" style="margin-top:30px;" id="attractionGrid"></div>
+  </div>
+</section>
+
+<!-- ================= 액티비티 ================= -->
+<section id="activities" style="background:var(--paper);">
+  <div class="container">
+    <span class="eyebrow">🎡 ACTIVITY</span>
+    <h2 class="section-title">전주 체험 액티비티</h2>
+    <p class="section-sub">우도예공방·파프리카·예담고·한지체험까지, 초1 여아와 함께하기 좋은 4가지 체험을 정리했습니다 · 최신 운영 여부는 방문 전 꼭 다시 확인하세요.</p>
+    <div class="grid compact-grid" style="margin-top:30px;" id="activityGrid"></div>
+  </div>
+</section>
+
+<!-- ================= 맛집 ================= -->
+<section id="food">
+  <div class="container">
+    <span class="eyebrow">🍽️ FOOD</span>
+    <h2 class="section-title">전주 한옥마을 맛집 &amp; 식사계획</h2>
+    <p class="section-sub">라한호텔에서 도보로 다닐 수 있는 한옥마을 안팎 맛집 위주로 정리했습니다 · 카드를 누르면 네이버 블로그 후기를 검색합니다. <em style="color:var(--ink-soft);font-style:normal;">(가격은 참고용 시세이며 매장별로 다를 수 있어요)</em></p>
+    <div class="meal-banner">
+      <span class="badge">DAY 1 저녁 추천</span>
+      <p>12/29(화) 저녁은 호텔 도보 10분 <strong>한울밥상</strong> 한정식으로 든든하게! — 주말·연말 혼잡 시 전화 예약 추천.</p>
+    </div>
+    <div class="grid compact-grid" id="foodGrid"></div>
+  </div>
+</section>
+
+<!-- ================= 일정·시간표 ================= -->
+<section id="schedule" style="background:var(--paper);">
+  <div class="container">
+    <span class="eyebrow">⏰ MY PLAN · TIMETABLE</span>
+    <h2 class="section-title">일정 &amp; 시간표</h2>
+    <p class="section-sub">체험 예약 시간대를 중심으로 동선을 짰습니다 · 체크인 15:00 / 체크아웃 11:00 기준. 탭을 눌러 일자별로 확인하세요.</p>
+
+    <div class="sched-meta" style="margin-top:22px;">
+      <div class="chip">👪 성인 2명</div>
+      <div class="chip">🧒 초1 여아 1명</div>
+      <div class="chip">🏨 라한호텔 전주 (패밀리 트윈)</div>
+      <div class="chip">📍 전북 전주시 완산구 기린대로 85</div>
+    </div>
+
+    <div class="day-tabs" id="dayTabs">
+      <button class="day-tab active" data-day="1">📅 DAY 1 · 12/29(화)</button>
+      <button class="day-tab" data-day="2">🏺 DAY 2 · 12/30(수)</button>
+      <button class="day-tab" data-day="3">🏠 DAY 3 · 12/31(목)</button>
+    </div>
+
+    <div class="day-panel active" id="day1">
+      <div class="route-banner">📍 목적지: 라한호텔 전주(완산구 기린대로 85) · 체크인 15:00, 호텔 바로 뒤가 한옥마을이라 도보로 즐기는 첫날</div>
+      <div class="timeline" id="timeline1"></div>
+    </div>
+    <div class="day-panel" id="day2">
+      <div class="route-banner">🏺 오늘은 체험 4종 데이! 한지·도자기는 도보, 예담고·파프리카는 차량 10~20분 이동</div>
+      <div class="timeline" id="timeline2"></div>
+    </div>
+    <div class="day-panel" id="day3">
+      <div class="route-banner">🏠 체크아웃 11:00 후 한옥마을 마무리 나들이하고 귀가하는 여유로운 마지막 날</div>
+      <div class="timeline" id="timeline3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 체크리스트 ================= -->
+<section id="checklist">
+  <div class="container">
+    <span class="eyebrow">✅ CHECKLIST</span>
+    <h2 class="section-title">여행 체크리스트</h2>
+    <p class="section-sub">출발 전 체크해두면 좋은 준비물 목록이에요.</p>
+
+    <div class="cl-progress-wrap">
+      <div class="cl-progress-bar"><div class="cl-progress-fill" id="clFill"></div></div>
+      <div class="cl-progress-num"><span id="clDone">0</span>/<span id="clTotal">0</span> 완료</div>
+    </div>
+
+    <div class="cl-grid" id="checklistGrid"></div>
+  </div>
+</section>
+
+<!-- ================= 여행팁 ================= -->
+<section id="tips" style="background:var(--paper);">
+  <div class="container">
+    <span class="eyebrow">💡 TIPS</span>
+    <h2 class="section-title">알아두면 좋은 여행팁</h2>
+    <div class="tip-grid" style="margin-top:26px;" id="tipGrid"></div>
+  </div>
+</section>
+
+<!-- ================= 지출관리 ================= -->
+<section id="budget">
+  <div class="container">
+    <div class="budget-section">
+      <span class="eyebrow">EXPENSE TRACKER</span>
+      <h2 class="section-title">💰 지출 관리</h2>
+      <p class="section-sub">실시간 지출 현황 · 자동 계산</p>
+
+      <div class="stat-grid">
+        <div class="stat-card total">
+          <div class="stat-label">TOTAL 지출</div>
+          <div class="stat-value" id="statTotal">0원</div>
+          <div class="stat-sub">현재까지 확정된 금액</div>
+        </div>
+        <div class="stat-card family">
+          <div class="stat-label">하루 평균 (÷3일)</div>
+          <div class="stat-value" id="statFamily">0원</div>
+          <div class="stat-sub">2박 3일 기준</div>
+        </div>
+        <div class="stat-card adult">
+          <div class="stat-label">성인 1인당</div>
+          <div class="stat-value" id="statAdult">0원</div>
+          <div class="stat-sub">성인 2명 기준</div>
+        </div>
+      </div>
+
+      <div class="budget-bar-wrap">
+        <div class="budget-bar-top">
+          <span>예산 대비 지출</span>
+          <span id="budgetPct">0% (기준 500,000원)</span>
+        </div>
+        <div class="budget-bar"><div class="budget-bar-fill" id="budgetFill"></div></div>
+      </div>
+
+      <div class="exp-list" id="expList"></div>
+
+      <div class="add-form">
+        <div class="field" style="flex:0 0 120px;">
+          <label>분류</label>
+          <select id="expCat">
+            <option value="🏨 숙박">🏨 숙박</option>
+            <option value="🍽️ 식비">🍽️ 식비</option>
+            <option value="🎡 체험">🎡 체험</option>
+            <option value="⛽ 교통/주유">⛽ 교통/주유</option>
+            <option value="🛒 기타">🛒 기타</option>
+          </select>
+        </div>
+        <div class="field" style="flex:2;min-width:160px;">
+          <label>항목명</label>
+          <input type="text" id="expName" placeholder="예: 우도예공방 도자기체험">
+        </div>
+        <div class="field" style="flex:1;">
+          <label>금액(원)</label>
+          <input type="number" id="expAmt" placeholder="예: 30000">
+        </div>
+        <div class="field" style="flex:1;min-width:100px;">
+          <label>날짜</label>
+          <input type="text" id="expDate" placeholder="예: 12/30">
+        </div>
+        <button onclick="addExpense()">+ 추가</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fbrand">🏯 전주가이드</div>
+  <div>전북 전주시 완산구 기린대로 85 · 2026.12.29 – 12.31 · 즐겁고 안전한 여행 되세요!</div>
+</footer>
+
+<script>
+/* ---------------- 모바일 메뉴 ---------------- */
+const burgerBtn = document.getElementById('burgerBtn');
+const mobileNav = document.getElementById('mobileNav');
+burgerBtn.addEventListener('click', ()=> mobileNav.classList.toggle('open'));
+
+/* ---------------- 탭 클릭 시 외부링크 없이 부드럽게 스크롤 ---------------- */
+function goToSection(e){
+  const id = this.dataset.target;
+  const target = document.getElementById(id);
+  if(!target) return;
+  const headerH = document.querySelector('header').offsetHeight;
+  const top = target.getBoundingClientRect().top + window.pageYOffset - headerH - 8;
+  window.scrollTo({top:top, behavior:'smooth'});
+  mobileNav.classList.remove('open');
+}
+document.querySelectorAll('nav.desktop-nav button, .mobile-nav button').forEach(btn=>{
+  btn.addEventListener('click', goToSection);
+});
+
+/* ---------------- 네이버 블로그 검색 ---------------- */
+function searchNaver(query){
+  const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const base = isMobile
+    ? 'https://m.search.naver.com/search.naver?where=m_view&query='
+    : 'https://search.naver.com/search.naver?where=view&query=';
+  window.open(base + encodeURIComponent(query), '_blank');
+}
+
+/* ---------------- 관광명소 ---------------- */
+const attractions = [
+  {icon:'🏘️', hero:'summer', badge:'숙소 바로 앞', name:'전주한옥마을',
+   desc:'라한호텔 후문으로 나가면 바로 이어지는 국내 최대 한옥마을. 800여 채의 한옥이 모여 있어 그냥 걷기만 해도 여행 느낌이 가득합니다.',
+   meta:['🕐 반나절','🚶 호텔 도보 0~5분']},
+  {icon:'👑', hero:'culture', badge:'체험', name:'경기전',
+   desc:'태조 이성계의 어진을 모신 조선 왕실 사당. 바로 옆에서 한복을 빌려 입고 돌아보는 사람이 많아, 겨울에도 포토존으로 인기입니다.',
+   meta:['🕐 1시간 내외','💰 입장료 3,000원']},
+  {icon:'🌲', hero:'nature', badge:'전망', name:'오목대',
+   desc:'한옥마을 지붕이 한눈에 내려다보이는 언덕. 완만한 계단만 오르면 되는 짧은 코스라 초1 아이와도 부담 없이 다녀올 수 있어요.',
+   meta:['🕐 30분~1시간','📷 뷰 포인트']},
+  {icon:'⛪', hero:'history', badge:'명소', name:'전동성당',
+   desc:'한국 최초의 서양식 성당 중 하나로, 붉은 벽돌 건물이 경기전과 마주 보고 있습니다. 한복 입고 사진 찍기 좋은 코스로 꼽혀요.',
+   meta:['🕐 30분','📷 포토스팟']},
+  {icon:'🛍️', hero:'leisure', badge:'실내', name:'남부시장 청년몰',
+   desc:'전통시장 2층에 청년 상인들의 가게가 모인 공간. 춥거나 쉬어가고 싶을 때 들르기 좋고, 다양한 먹거리도 함께 즐길 수 있습니다.',
+   meta:['🕐 1시간 내외','🏠 실내 위주']},
+  {icon:'🍶', hero:'season', badge:'근처 명소', name:'전주전통술박물관',
+   desc:'라한호텔 주변 인기 명소로 꼽히는 곳으로, 전통주의 역사와 제조 과정을 전시로 둘러볼 수 있는 실내 공간입니다.',
+   meta:['🕐 1시간 내외','🏠 실내 위주']},
+];
+document.getElementById('attractionGrid').innerHTML = attractions.map(a=>`
+  <div class="attr-card">
+    <div class="attr-hero hero-${a.hero}">
+      ${a.icon}
+      <span class="attr-badge">${a.badge}</span>
+    </div>
+    <div class="attr-body">
+      <h3>${a.name}</h3>
+      <p class="desc">${a.desc}</p>
+      <div class="attr-meta">${a.meta.map(m=>`<span>${m}</span>`).join('')}</div>
+      <button class="btn-blog" onclick="searchNaver('${a.name} 전주')">🔍 네이버 블로그 검색</button>
+    </div>
+  </div>
+`).join('');
+
+/* ---------------- 액티비티 ---------------- */
+const activities = [
+  {icon:'🏺', theme:'blue', badge:'숙소 상가 · 도보 1분', name:'우도예공방 (도자기체험)',
+   rows:[['가격','체험비 매장 문의 · <span class="strong">투숙객 10% 할인</span>'],['운영','월~수·금 11:00~19:00 / 토·일 11:00~20:00 (목요일 휴무)'],['대상','전 연령(어린이는 보호자 동반)'],['예약','전화 문의 010-7903-4542']],
+   note:{title:'💡 추천 포인트', type:'tip', points:[
+     '라한호텔 전주 상가 1층(기린대로 85)에 있어 체크인 전후 짬 내서 다녀오기 좋음',
+     '완성품은 보통 후속 작업(초벌·유약) 후 택배로 받는 경우가 많아 수령 방법을 미리 확인']}},
+  {icon:'🍪', theme:'orange', badge:'대형카페 · 체험형', name:'파프리카 먹이체험',
+   rows:[['가격','입장료 대인(8세 이상) 6,000원 / 소인(7세 이하) 4,000원(음료 포함) · 체험비 별도'],['운영','매장 영업시간 확인 필요'],['대상','전 연령'],['예약','단체・주말은 사전 문의 권장']],
+   note:{title:'⚠️ 확인 필요', type:'warn', points:[
+     '전주시 덕진구 번영로 46에 위치한 대형 베이커리 카페로, 쿠키 만들기 체험이 확인되었음',
+     '동물 먹이체험 운영 여부·동물 종류·먹이 비용은 온라인 정보가 부족해 방문 전 매장에 직접 확인 권장']}},
+  {icon:'🏛️', theme:'green', badge:'무료 · 교육체험', name:'예담고 유물발굴체험',
+   rows:[['가격','무료'],['운영','화~일 10:00~17:00(월요일 휴무)'],['대상','전 연령(가족 단위 체험 프로그램 운영)'],['예약','yedamgo.kr 사전 접수 필요']],
+   note:{title:'💡 추천 포인트', type:'tip', points:[
+     '완산구 은석길 32-134, 옛 신리터널을 개조한 호남권역 발굴유물 보관・전시 공간',
+     '상설전시 관람 + 유물 체험형 교육 프로그램 운영, 하루 2회 도슨트 투어도 있음',
+     '프로그램별 모집 인원과 신청 기간이 정해져 있어 방문 전 홈페이지에서 일정 확인 필수']}},
+  {icon:'📜', theme:'purple', badge:'한옥마을 공방', name:'한지체험',
+   rows:[['가격','체험비 5,000원~20,000원대(공방별 상이)'],['운영','공방별 상이, 대부분 10:00~18시 전후'],['대상','전 연령'],['예약','대부분 당일 현장 참여 가능(단체는 사전 문의)']],
+   note:{title:'💡 추천 포인트', type:'tip', points:[
+     '전주전통한지원(한지길): 한지 바람개비・브로치 등 40분~1시간, 7천원~',
+     '한벽문화관(전주천동로 20): 한지 공예 60~90분, 7천원~ (월요일 휴무)',
+     '초1 여아에게는 바람개비・머리핀처럼 짧고 결과물이 확실한 체험이 적합']}},
+];
+document.getElementById('activityGrid').innerHTML = activities.map(a=>`
+  <div class="act-card theme-${a.theme}">
+    <div class="act-top">
+      <div class="card-icon">${a.icon}</div>
+      <div>
+        <h3>${a.name}</h3>
+        <span class="act-badge">${a.badge}</span>
+      </div>
+    </div>
+    <div class="act-rows">
+      ${a.rows.map(r=>`<div class="act-row ${r[0]==='가격'?'price-row':''}"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`).join('')}
+    </div>
+    <div class="note-box ${a.note.type==='tip'?'tip':''}">
+      <b>${a.note.title}</b>
+      <ul>${a.note.points.map(p=>`<li>${p}</li>`).join('')}</ul>
+    </div>
+    <button class="btn-blog" onclick="searchNaver('${a.name} 후기')">🔍 블로그 후기 검색</button>
+  </div>
+`).join('');
+
+/* ---------------- 맛집 ---------------- */
+const foods = [
+  {icon:'🍚', name:'한울밥상', menu:'전주 한정식', price:'1인 약 20,000원', desc:'호텔에서 도보 10분 거리의 한정식집. 16가지 안팎의 반찬이 함께 나와 아이와 나눠 먹기 좋습니다. 주말·연말엔 혼잡할 수 있어 전화 예약 추천.', tags:['도보10분','한정식'], gold:true},
+  {icon:'🍲', name:'하숙영 가마솥비빔밥', menu:'가마솥 비빔밥 · 육회비빔밥', price:'1인 12,000원~', desc:'전주한옥마을 인근의 대표 비빔밥 맛집. 돌솥 대신 가마솥에 담겨 나와 아이도 부담 없이 먹기 좋아요.', tags:['한옥마을','비빔밥']},
+  {icon:'🥘', name:'전주전집', menu:'김치전 · 해물파전', price:'15,000원~25,000원', desc:'바삭한 전 종류가 메인인 식당으로, 포장・배달도 가능해 숙소에서 간단히 즐기기도 좋습니다.', tags:['전요리','포장가능']},
+  {icon:'🍜', name:'베테랑칼국수', menu:'들깨칼국수 · 칼만두국', price:'9,000원~12,000원', desc:'구수한 들깨칼국수로 유명한 로컬 맛집. 부담 없는 가격과 푸짐한 양으로 가족 식사에 적합합니다.', tags:['가성비','든든한 한끼']},
+  {icon:'🍳', name:'더플레이트 (라한호텔 조식뷔페)', menu:'조식 뷔페', price:'투숙 패키지 포함/별도 문의', desc:'호텔 내 조식뷔페로 유아용 식기가 구비되어 있어 이동 없이 편하게 아침을 해결할 수 있습니다.', tags:['호텔 내','유아용 식기']},
+  {icon:'🍘', name:'풍년제과 / PNB 풍년제과', menu:'초코파이', price:'1개 2,500원 내외', desc:'전주 명물 수제 초코파이 전문점. 한옥마을 산책 중 간식으로 들르기 좋습니다.', tags:['전주명물','디저트']},
+  {icon:'🍲', name:'콩나물국밥 거리', menu:'콩나물국밥', price:'9,000원~11,000원', desc:'전주 3대 콩나물국밥집이 모여 있는 거리로, 해장과 아침식사에 모두 좋습니다.', tags:['전주명물','해장']},
+  {icon:'🍡', name:'남부시장 청년몰', menu:'다양한 분식 · 디저트', price:'메뉴별 상이', desc:'청년 상인들이 운영하는 먹거리 골목으로, 다양한 메뉴를 조금씩 맛볼 수 있어 아이와 구경하기 좋습니다.', tags:['먹거리골목','구경+식사']},
+];
+document.getElementById('foodGrid').innerHTML = foods.map(f=>`
+  <div class="card" ${f.gold?'style="border-color:var(--sun);"':''}>
+    <div class="card-icon" ${f.gold?'style="background:var(--sun-light);"':''}>${f.icon}</div>
+    <h3>${f.name}${f.gold?' ⭐':''}</h3>
+    <div class="menu-box">
+      <div class="menu-row"><span class="k">추천메뉴</span><span class="v">${f.menu}</span></div>
+      <div class="menu-row"><span class="k">가격</span><span class="v price">${f.price}</span></div>
+    </div>
+    <p class="desc">${f.desc}</p>
+    <div class="tag-row">${f.tags.map(t=>`<span class="tag ${f.gold?'gold':''}">${t}</span>`).join('')}</div>
+    <button class="btn-blog" onclick="searchNaver('${f.name} 전주 맛집')">🔍 네이버 블로그 검색</button>
+  </div>
+`).join('');
+
+/* ---------------- 일정 · 시간표 ---------------- */
+const schedule = {
+  1:[
+    {time:'11:00', title:'🏠 출발 준비', desc:'짐 차량 적재, 겨울 외투·체험 준비물 체크 후 출발.'},
+    {time:'14:30', title:'🏯 전주 도착 · 전주한옥마을 산책', desc:'체크인 전 호텔 바로 앞 한옥마을을 가볍게 둘러보며 분위기 즐기기.'},
+    {time:'15:00', title:'🏨 라한호텔 전주 체크인', desc:'패밀리 트윈 시티뷰 객실 입실.', hl:true},
+    {time:'15:30', title:'🏺 우도예공방 도자기체험', desc:'호텔 상가 1층에서 바로 체험, 투숙객 10% 할인.', hl:true},
+    {time:'17:00', title:'🧳 숙소 복귀 & 휴식', desc:'저녁식사 전 짐 정리 및 휴식.'},
+    {time:'18:30', title:'🍽️ 저녁식사 (한울밥상 한정식)', desc:'도보 10분 거리, 혼잡 대비 전화 예약 추천.'},
+    {time:'20:00', title:'🌙 야경 산책 (경기전 돌담길)', desc:'한옥마을 야경을 가볍게 즐기며 하루 마무리.'},
+    {time:'21:30', title:'😴 취침 준비', desc:'내일 체험 일정을 위해 컨디션 체크.'},
+  ],
+  2:[
+    {time:'08:00', title:'🍳 기상 & 조식', desc:'더플레이트 호텔 조식뷔페(유아용 식기 구비) 또는 콩나물국밥 거리에서 아침 해결.'},
+    {time:'09:30', title:'🚗 예담고로 이동', desc:'완산구 은석길, 차량 약 10~15분 예상.'},
+    {time:'10:00', title:'🏛️ 예담고 유물발굴체험', desc:'무료 체험(사전 온라인 신청 필요), 도슨트 투어 참여 가능.', hl:true},
+    {time:'12:00', title:'🍲 점심식사 (하숙영 가마솥비빔밥)', desc:'한옥마을 인근 대표 비빔밥집에서 든든하게.'},
+    {time:'13:30', title:'🍪 파프리카 먹이체험 & 카페', desc:'번영로 소재 대형카페, 쿠키 만들기 체험 포함(먹이체험 세부사항은 방문 전 전화 확인).'},
+    {time:'15:30', title:'📜 한지체험 (전주전통한지원 또는 한벽문화관)', desc:'바람개비·브로치 등 30분~1시간 체험으로 아이가 직접 만든 결과물을 가져갈 수 있어요.', hl:true},
+    {time:'17:00', title:'🏯 전동성당 · 경기전 산책', desc:'체험 후 도보로 가까운 명소들을 둘러보며 사진 찍기 좋은 시간.'},
+    {time:'18:30', title:'🥘 저녁식사 (전주전집 또는 남부시장 청년몰)', desc:'전요리 또는 다양한 먹거리로 둘째 날 저녁 마무리.'},
+    {time:'21:00', title:'🌙 숙소 복귀 · 짐 정리', desc:'다음 날 체크아웃을 위해 짐 미리 정리해두기.'},
+  ],
+  3:[
+    {time:'08:00', title:'☀️ 기상 & 짐 정리', desc:'체크아웃 전 미리 정리해두면 오전이 여유롭습니다.'},
+    {time:'08:30', title:'🍜 아침식사 (베테랑칼국수)', desc:'구수한 들깨칼국수로 든든하게.'},
+    {time:'09:30', title:'🛍️ 풍년제과 초코파이 포장 & 오목대 산책', desc:'체크아웃 전 마지막 한옥마을 명소 가볍게 둘러보기.'},
+    {time:'11:00', title:'🔑 체크아웃', desc:'프런트에서 체크아웃 확인 후 짐 차량 적재(초과 시 시간당 15,000원 추가요금 발생).'},
+    {time:'11:30', title:'🍡 남부시장 청년몰 구경 & 간식', desc:'귀가 전 다양한 먹거리를 구경하며 즐기는 시간.'},
+    {time:'13:00', title:'🚗 전주 출발', desc:'2박 3일 여행 마무리, 모두 고생하셨습니다!'},
+  ],
+};
+function renderTimeline(day){
+  const el = document.getElementById('timeline'+day);
+  el.innerHTML = schedule[day].map(item=>`
+    <div class="t-item ${item.hl?'hl':''}">
+      <div class="t-dot"></div>
+      <div class="t-card">
+        <span class="t-time">${item.time}</span>
+        <div class="t-title">${item.title}</div>
+        <div class="t-desc">${item.desc}</div>
+        ${item.route?`<div class="t-route">🚗 ${item.route}</div>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+[1,2,3].forEach(renderTimeline);
+
+document.querySelectorAll('.day-tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    document.querySelectorAll('.day-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.day-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('day'+tab.dataset.day).classList.add('active');
+  });
+});
+
+/* ---------------- 체크리스트 ---------------- */
+const checklist = [
+  {group:'📄 필수 서류 & 예약', icon:'📄', items:['호텔 예약 확인서(라한호텔 전주, 12/29~31)','예담고 유물발굴체험 사전 온라인 신청 완료(yedamgo.kr)','우도예공방·파프리카·한지체험 중 사전 예약 필요한 곳 확인','신분증 · 차량 하이패스 카드']},
+  {group:'🧥 겨울 방한용품', icon:'🧥', items:['아이 방한복 · 내복 · 장갑 · 목도리','핫팩','걷기 편한 신발(한옥마을 도보 이동 多)','립밤 · 핸드크림(건조함 대비)']},
+  {group:'🧒 아이 용품 (초1 여아 1명)', icon:'🧒', items:['여벌옷 1~2벌','상비약 · 밴드 · 멀미약','간식 · 물티슈','좋아하는 장난감 1개','체험 결과물 담아올 가방(도자기·한지공예용)']},
+  {group:'🚗 차량 & 이동', icon:'🚗', items:['차량 정비 상태 확인','아이스박스 · 생수 · 간식','블랙박스 · 하이패스 잔액','목베개 · 멀미봉투']},
+  {group:'🎒 공통 준비물', icon:'🎒', items:['카메라 · 보조배터리 · 충전기','우산(겨울비 대비)','현금 · 카드(정산용)','체험비 현금(우도예·파프리카·한지체험 등 매장 결제 대비)']},
+];
+let clTotalCount = 0;
+document.getElementById('checklistGrid').innerHTML = checklist.map((g,gi)=>{
+  clTotalCount += g.items.length;
+  return `
+  <div class="cl-group">
+    <h3>${g.icon} ${g.group}</h3>
+    ${g.items.map((it,ii)=>`
+      <label class="cl-item">
+        <input type="checkbox" onchange="updateChecklistProgress()">
+        <span>${it}</span>
+      </label>
+    `).join('')}
+  </div>`;
+}).join('');
+document.getElementById('clTotal').textContent = clTotalCount;
+function updateChecklistProgress(){
+  const boxes = document.querySelectorAll('#checklistGrid input[type=checkbox]');
+  const done = document.querySelectorAll('#checklistGrid input[type=checkbox]:checked').length;
+  document.getElementById('clDone').textContent = done;
+  document.getElementById('clFill').style.width = (done/boxes.length*100)+'%';
+}
+
+/* ---------------- 여행팁 ---------------- */
+const tips = [
+  {n:'📝', title:'예담고 사전 신청 필수', text:'유물발굴체험은 yedamgo.kr에서 사전 온라인 신청이 필요해요. 모집 인원과 일정이 정해져 있으니 출발 전 꼭 신청을 완료하세요.'},
+  {n:'🍪', title:'파프리카 먹이체험은 전화로 재확인', text:'카페 입장료와 쿠키 만들기 체험은 확인되었지만, 먹이체험의 구체적 내용은 방문 전 매장에 직접 문의하는 걸 추천해요.'},
+  {n:'🏺', title:'우도예공방 완성품 수령 방법 확인', text:'도자기 체험은 보통 초벌·유약 작업 후 완성되므로, 당일 수령인지 택배 수령인지 체험 시작 전에 확인하세요.'},
+  {n:'🧥', title:'겨울 방한용품 챙기기', text:'12월 말 전주는 쌀쌀할 수 있어요. 아이 방한복·목도리·핫팩을 넉넉히 준비하고, 한옥마을 도보 이동이 많으니 걷기 편한 신발을 신기세요.'},
+  {n:'⏰', title:'체크인·체크아웃 시간 외 요금', text:'라한호텔 전주는 체크인 15:00 / 체크아웃 11:00이며, 이르거나 늦을 경우 시간당 15,000원의 추가 요금이 발생할 수 있어요.'},
+  {n:'🚗', title:'한옥마을 주변은 도보 이동 추천', text:'경기전·전동성당·남부시장 청년몰은 호텔에서 도보로 이동 가능한 거리라 차량보다 걷는 편이 편리해요.'},
+];
+document.getElementById('tipGrid').innerHTML = tips.map(t=>`
+  <div class="tip-card">
+    <div class="n">${t.n}</div>
+    <div><b>${t.title}</b><p>${t.text}</p></div>
+  </div>
+`).join('');
+
+/* ---------------- 지출관리 ---------------- */
+let expenses = [
+  {icon:'🏨', cat:'🏨 숙박', name:'라한호텔 전주 패밀리 트윈 시티뷰 (2박)', date:'12/29~31', amount:0},
+];
+const BUDGET = 500000;
+const NUM_ADULTS = 2;
+const catIcon = {'🏨 숙박':'🏨','🍽️ 식비':'🍽️','🎡 체험':'🎡','⛽ 교통/주유':'⛽','🛒 기타':'🛒'};
+
+function formatWon(n){ return n.toLocaleString('ko-KR') + '원'; }
+
+function renderExpenses(){
+  const list = document.getElementById('expList');
+  if(expenses.length === 0){
+    list.innerHTML = '<div class="exp-empty">아직 등록된 지출이 없어요. 아래에서 추가해보세요.</div>';
+  } else {
+    list.innerHTML = expenses.map((e,i)=>`
+      <div class="exp-row">
+        <div class="exp-icon">${e.icon}</div>
+        <div class="exp-mid">
+          <div class="exp-name">${e.name}</div>
+          <div class="exp-date">${e.date || '날짜 미입력'}</div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-amt">${formatWon(e.amount)}</div>
+        </div>
+        <button class="exp-del" onclick="removeExpense(${i})">×</button>
+      </div>
+    `).join('');
+  }
+  const total = expenses.reduce((s,e)=>s+e.amount,0);
+  document.getElementById('statTotal').textContent = formatWon(total);
+  document.getElementById('statFamily').textContent = formatWon(Math.round(total/3));
+  document.getElementById('statAdult').textContent = formatWon(Math.round(total/NUM_ADULTS));
+  const pct = Math.min(100, Math.round(total/BUDGET*100));
+  document.getElementById('budgetFill').style.width = pct+'%';
+  document.getElementById('budgetPct').textContent = pct + '% (기준 ' + formatWon(BUDGET) + ')';
+}
+async function saveExpenses(){
+  try{
+    if(window.storage){
+      await window.storage.set('jeonju-1229-1231-expenses', JSON.stringify(expenses), false);
+    } else if(window.localStorage){
+      localStorage.setItem('jeonju-1229-1231-expenses', JSON.stringify(expenses));
+    }
+  }catch(err){ console.warn('지출 내역 저장 실패(이 화면을 벗어나면 초기화될 수 있어요):', err); }
+}
+async function loadExpenses(){
+  try{
+    if(window.storage){
+      const res = await window.storage.get('jeonju-1229-1231-expenses', false);
+      if(res && res.value){
+        const saved = JSON.parse(res.value);
+        if(Array.isArray(saved) && saved.length) expenses = saved;
+      }
+    } else if(window.localStorage){
+      const raw = localStorage.getItem('jeonju-1229-1231-expenses');
+      if(raw){
+        const saved = JSON.parse(raw);
+        if(Array.isArray(saved) && saved.length) expenses = saved;
+      }
+    }
+  }catch(err){ /* 저장된 내역이 없으면 기본값(숙박비) 그대로 사용 */ }
+  renderExpenses();
+}
+function addExpense(){
+  const catSel = document.getElementById('expCat');
+  const cat = catSel.value;
+  const name = document.getElementById('expName').value.trim();
+  const amt = parseInt(document.getElementById('expAmt').value, 10);
+  const date = document.getElementById('expDate').value.trim();
+  if(!name || !amt || amt <= 0){
+    alert('항목명과 금액을 올바르게 입력해주세요.');
+    return;
+  }
+  expenses.push({icon:catIcon[cat] || '🛒', cat:cat, name:name, date:date, amount:amt});
+  document.getElementById('expName').value = '';
+  document.getElementById('expAmt').value = '';
+  document.getElementById('expDate').value = '';
+  renderExpenses();
+  saveExpenses();
+}
+function removeExpense(i){
+  expenses.splice(i,1);
+  renderExpenses();
+  saveExpenses();
+}
+loadExpenses();
+</script>
+</body>
+</html>
